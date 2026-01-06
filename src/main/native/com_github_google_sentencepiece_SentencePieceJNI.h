@@ -90,18 +90,18 @@ JNIEXPORT void JNICALL Java_com_github_google_sentencepiece_SentencePieceJNI_spp
 /*
  * Class:     com_github_google_sentencepiece_SentencePieceJNI
  * Method:    sppEncodeAsPieces
- * Signature: (JLjava/lang/String;)[Ljava/lang/String;
+ * Signature: (J[B)[Ljava/lang/String;
  */
 JNIEXPORT jobjectArray JNICALL Java_com_github_google_sentencepiece_SentencePieceJNI_sppEncodeAsPieces
-  (JNIEnv *, jclass, jlong, jstring);
+  (JNIEnv *, jclass, jlong, jbyteArray);
 
 /*
  * Class:     com_github_google_sentencepiece_SentencePieceJNI
  * Method:    sppEncodeAsIds
- * Signature: (JLjava/lang/String;)[I
+ * Signature: (J[B)[I
  */
 JNIEXPORT jintArray JNICALL Java_com_github_google_sentencepiece_SentencePieceJNI_sppEncodeAsIds
-  (JNIEnv *, jclass, jlong, jstring);
+  (JNIEnv *, jclass, jlong, jbyteArray);
 
 /*
  * Class:     com_github_google_sentencepiece_SentencePieceJNI

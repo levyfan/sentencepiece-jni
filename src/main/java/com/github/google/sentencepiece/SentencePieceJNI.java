@@ -24,8 +24,8 @@ class SentencePieceJNI {
     static native void sppResetVocabulary(long spp) throws SentencePieceException;
     static native void sppLoadVocabulary(long spp, String filename, int threshold) throws SentencePieceException;
 
-    static native String[] sppEncodeAsPieces(long spp, String input) throws SentencePieceException;
-    static native int[] sppEncodeAsIds(long spp, String input) throws SentencePieceException;
+    static native String[] sppEncodeAsPieces(long spp, byte[] input) throws SentencePieceException;
+    static native int[] sppEncodeAsIds(long spp, byte[] input) throws SentencePieceException;
     static native String sppDecodePieces(long spp, String[] pieces) throws SentencePieceException;
     static native String sppDecodeIds(long spp, int[] ids) throws SentencePieceException;
 
