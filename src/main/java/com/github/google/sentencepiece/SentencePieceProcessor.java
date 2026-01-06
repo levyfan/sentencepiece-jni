@@ -1,5 +1,6 @@
 package com.github.google.sentencepiece;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -52,12 +53,12 @@ public class SentencePieceProcessor implements AutoCloseable {
     }
 
     public List<String> encodeAsPieces(String input) throws SentencePieceException {
-        String[] pieces = SentencePieceJNI.sppEncodeAsPieces(rawPtr, input);
+        String[] pieces = SentencePieceJNI.sppEncodeAsPieces(rawPtr, input.getBytes(StandardCharsets.UTF_8));
         return Arrays.asList(pieces);
     }
 
     public int[] encodeAsIds(String input) throws SentencePieceException {
-        return SentencePieceJNI.sppEncodeAsIds(rawPtr, input);
+        return SentencePieceJNI.sppEncodeAsIds(rawPtr, input.getBytes(StandardCharsets.UTF_8));
     }
 
     public String decodePieces(List<String> pieces) throws SentencePieceException {

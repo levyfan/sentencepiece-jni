@@ -241,18 +241,18 @@ JNIEXPORT void JNICALL Java_com_github_google_sentencepiece_SentencePieceJNI_spp
 /*
  * Class:     com_github_google_sentencepiece_SentencePieceJNI
  * Method:    sppEncodeAsPieces
- * Signature: (JLjava/lang/String;)[Ljava/lang/String;
+ * Signature: (J[B)[Ljava/lang/String;
  */
 JNIEXPORT jobjectArray JNICALL Java_com_github_google_sentencepiece_SentencePieceJNI_sppEncodeAsPieces
-        (JNIEnv *env, jclass cls, jlong ptr, jstring input) {
+        (JNIEnv *env, jclass cls, jlong ptr, jbyteArray input) {
     auto* spp = (SentencePieceProcessor*) ptr;
 
     std::vector<std::string> pieces;
-    jsize len = env->GetStringUTFLength(input);
+    jsize len = env->GetArrayLength(input);
 
-    const char* str = env->GetStringUTFChars(input, nullptr);
-    Status status = spp->Encode(string_view(str, len), &pieces);
-    env->ReleaseStringUTFChars(input, str);
+    jbyte* bytes = env->GetByteArrayElements(input, nullptr);
+    Status status = spp->Encode(string_view(reinterpret_cast<const char*>(bytes), len), &pieces);
+    env->ReleaseByteArrayElements(input, bytes, JNI_ABORT);
 
     if (throwStatus(env, status)) {
         return nullptr;
@@ -263,18 +263,18 @@ JNIEXPORT jobjectArray JNICALL Java_com_github_google_sentencepiece_SentencePiec
 /*
  * Class:     com_github_google_sentencepiece_SentencePieceJNI
  * Method:    sppEncodeAsIds
- * Signature: (JLjava/lang/String;)[I
+ * Signature: (J[B)[I
  */
 JNIEXPORT jintArray JNICALL Java_com_github_google_sentencepiece_SentencePieceJNI_sppEncodeAsIds
-        (JNIEnv *env, jclass cls, jlong ptr, jstring input) {
+        (JNIEnv *env, jclass cls, jlong ptr, jbyteArray input) {
     auto* spp = (SentencePieceProcessor*) ptr;
 
     std::vector<int> ids;
-    jsize len = env->GetStringUTFLength(input);
+    jsize len = env->GetArrayLength(input);
 
-    const char* str = env->GetStringUTFChars(input, nullptr);
-    Status status = spp->Encode(string_view(str, len), &ids);
-    env->ReleaseStringUTFChars(input, str);
+    jbyte* bytes = env->GetByteArrayElements(input, nullptr);
+    Status status = spp->Encode(string_view(reinterpret_cast<const char*>(bytes), len), &ids);
+    env->ReleaseByteArrayElements(input, bytes, JNI_ABORT);
 
     if (throwStatus(env, status)) {
         return nullptr;
